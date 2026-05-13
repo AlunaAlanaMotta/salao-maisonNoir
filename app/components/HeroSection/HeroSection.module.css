@@ -1,0 +1,204 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: clamp(28px, 5vw, 72px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/hero-hair.png");
+  background-color: var(--black);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  animation: slowZoom 12s ease-out forwards;
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 72% 46%,
+      rgba(201, 169, 110, 0.12),
+      transparent 24rem
+    ),
+    linear-gradient(
+      90deg,
+      rgba(13, 13, 13, 1) 0%,
+      rgba(13, 13, 13, 0.95) 28%,
+      rgba(13, 13, 13, 0.52) 50%,
+      rgba(13, 13, 13, 0.1) 82%
+    ),
+    linear-gradient(0deg, rgba(13, 13, 13, 0.96) 0%, transparent 42%);
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  max-width: 520px;
+  padding-bottom: 0;
+  margin-left: clamp(0px, 2.4vw, 28px);
+}
+
+.heroBrand {
+  width: fit-content;
+  margin: 0 0 30px 36px;
+  display: grid;
+  justify-items: center;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.heroMonogram {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.heroBrandName {
+  margin-top: 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 2vw, 1.95rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.heroBrandLine {
+  width: 120px;
+  height: 1px;
+  margin: 12px 0 7px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 169, 110, 0.84),
+    transparent
+  );
+}
+
+.heroBrandSub {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.title {
+  max-width: 500px;
+  color: var(--off);
+  font-size: clamp(3rem, 6vw, 5.9rem);
+  line-height: 0.9;
+}
+
+.heroText {
+  max-width: 320px;
+  margin: 22px 0 28px;
+  color: var(--muted);
+  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
+  line-height: 1.45;
+}
+
+.heroCta {
+  min-height: 48px;
+  gap: 10px;
+  padding: 0 18px;
+  border-radius: 0;
+  background: rgba(13, 13, 13, 0.46);
+  color: var(--gold);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(201, 169, 110, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.heroCta:hover {
+  background: var(--gold);
+  color: #15110b;
+}
+
+.heroNote {
+  margin: 16px 0 0 0;
+  color: rgba(201, 169, 110, 0.72);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@keyframes slowZoom {
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px;
+    align-items: end;
+  }
+
+  .heroImage {
+    background-size: cover;
+    background-position: 60% center;
+  }
+
+  .heroShade {
+    background:
+      radial-gradient(
+        circle at 84% 20%,
+        rgba(201, 169, 110, 0.16),
+        transparent 12rem
+      ),
+      linear-gradient(
+        90deg,
+        rgba(13, 13, 13, 0.99) 0%,
+        rgba(13, 13, 13, 0.86) 74%,
+        rgba(13, 13, 13, 0.18) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(13, 13, 13, 1) 0%,
+        rgba(13, 13, 13, 0.96) 46%,
+        transparent 82%
+      );
+  }
+
+  .heroContent {
+    max-width: 100%;
+    margin-left: 0;
+    padding-bottom: 28px;
+  }
+
+  .heroBrand {
+    margin-left: 0;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: clamp(3rem, 15vw, 4.25rem);
+  }
+
+  .heroText {
+    max-width: 280px;
+  }
+
+  .heroCta {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .heroNote {
+    margin-left: 0;
+  }
+}
